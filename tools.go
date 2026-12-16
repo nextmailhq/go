@@ -62,7 +62,7 @@ func (s *ToolsService) EstimateCost(ctx context.Context, opts ...RequestOption) 
 
 	return s.t.object(ctx, o, call{
 		path:  paths.ToolsCost,
-		query: values{{query.Sends, o.value("sends")}, {query.Domains, o.value("domains")}, {query.People, o.value("people")}, {query.AiActions, o.value("aiActions")}, {query.Interval, o.value("interval")}},
+		query: values{{query.Sends, o.value("sends")}, {query.Received, o.value("received")}, {query.Domains, o.value("domains")}, {query.People, o.value("people")}, {query.AiActions, o.value("aiActions")}, {query.Storage, o.value("storage")}, {query.APIRequests, o.value("apiRequests")}, {query.Interval, o.value("interval")}},
 	})
 }
 

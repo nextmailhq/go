@@ -57,12 +57,14 @@ type (
 	ChatsService              service
 	EncryptionService         service
 	SupportService            service
+	LimitsService             service
 	ToolsService              service
 	SendersService            service
 	AnalyticsService          service
 	SubscriptionsService      service
 	DNSConnectionsService     service
 	WorkspacesService         service
+	ProfilesService           service
 	AccountService            service
 	NotificationsService      service
 	SignaturesService         service
@@ -119,12 +121,14 @@ type Client struct {
 	Chats              *ChatsService
 	Encryption         *EncryptionService
 	Support            *SupportService
+	Limits             *LimitsService
 	Tools              *ToolsService
 	Senders            *SendersService
 	Analytics          *AnalyticsService
 	Subscriptions      *SubscriptionsService
 	DNSConnections     *DNSConnectionsService
 	Workspaces         *WorkspacesService
+	Profiles           *ProfilesService
 	Account            *AccountService
 	Notifications      *NotificationsService
 	Signatures         *SignaturesService
@@ -199,12 +203,14 @@ func New(opts ...ClientOption) *Client {
 	client.Chats = (*ChatsService)(&client.common)
 	client.Encryption = (*EncryptionService)(&client.common)
 	client.Support = (*SupportService)(&client.common)
+	client.Limits = (*LimitsService)(&client.common)
 	client.Tools = (*ToolsService)(&client.common)
 	client.Senders = (*SendersService)(&client.common)
 	client.Analytics = (*AnalyticsService)(&client.common)
 	client.Subscriptions = (*SubscriptionsService)(&client.common)
 	client.DNSConnections = (*DNSConnectionsService)(&client.common)
 	client.Workspaces = (*WorkspacesService)(&client.common)
+	client.Profiles = (*ProfilesService)(&client.common)
 	client.Account = (*AccountService)(&client.common)
 	client.Notifications = (*NotificationsService)(&client.common)
 	client.Signatures = (*SignaturesService)(&client.common)

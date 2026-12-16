@@ -416,6 +416,7 @@ func (s *CalendarService) ImportIcs(ctx context.Context, data io.Reader, opts ..
 		raw:         data,
 		sendsRaw:    true,
 		contentType: protocol.ContentTypesCalendar,
+		upload:      true,
 	})
 }
 

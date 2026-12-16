@@ -4,8 +4,9 @@ package constants
 
 const (
 	NotificationKindsWorkspaceInvitation = "workspace-invitation"
+	NotificationKindsHeldMail            = "held-mail"
 )
 
 func NotificationKindsValues() []string {
-	return []string{NotificationKindsWorkspaceInvitation}
+	return []string{NotificationKindsWorkspaceInvitation, NotificationKindsHeldMail}
 }

@@ -30,6 +30,10 @@ func WithAiActions(aiActions int) RequestOption {
 	return callOption{function: "WithAiActions", name: "aiActions", value: aiActions}
 }
 
+func WithAPIRequests(apiRequests int) RequestOption {
+	return callOption{function: "WithAPIRequests", name: "apiRequests", value: apiRequests}
+}
+
 func WithApp(app string) RequestOption {
 	return callOption{function: "WithApp", name: "app", value: app}
 }
@@ -80,6 +84,10 @@ func WithChatID(chatID string) RequestOption {
 
 func WithClicked(clicked bool) RequestOption {
 	return callOption{function: "WithClicked", name: "clicked", value: clicked}
+}
+
+func WithConfirm(confirm string) RequestOption {
+	return callOption{function: "WithConfirm", name: "confirm", value: confirm}
 }
 
 func WithConnectedApps(connectedApps bool) RequestOption {
@@ -180,6 +188,10 @@ func WithExpectedUpdatedAt(expectedUpdatedAt string) RequestOption {
 
 func WithExpectedVersion(expectedVersion int) RequestOption {
 	return callOption{function: "WithExpectedVersion", name: "expectedVersion", value: expectedVersion}
+}
+
+func WithExternalID(externalID string) RequestOption {
+	return callOption{function: "WithExternalID", name: "externalId", value: externalID}
 }
 
 func WithFailedOnly(failedOnly bool) RequestOption {
@@ -338,6 +350,10 @@ func WithPath(path string) RequestOption {
 	return callOption{function: "WithPath", name: "path", value: path}
 }
 
+func WithPaused(paused bool) RequestOption {
+	return callOption{function: "WithPaused", name: "paused", value: paused}
+}
+
 func WithPeople(people int) RequestOption {
 	return callOption{function: "WithPeople", name: "people", value: people}
 }
@@ -366,12 +382,20 @@ func WithReassignTo(reassignTo string) RequestOption {
 	return callOption{function: "WithReassignTo", name: "reassignTo", value: reassignTo}
 }
 
+func WithReceived(received int) RequestOption {
+	return callOption{function: "WithReceived", name: "received", value: received}
+}
+
 func WithRecipient(recipient string) RequestOption {
 	return callOption{function: "WithRecipient", name: "recipient", value: recipient}
 }
 
 func WithRefresh(refresh bool) RequestOption {
 	return callOption{function: "WithRefresh", name: "refresh", value: refresh}
+}
+
+func WithReturnURL(returnURL string) RequestOption {
+	return callOption{function: "WithReturnURL", name: "returnUrl", value: returnURL}
 }
 
 func WithReuse(reuse bool) RequestOption {
@@ -454,6 +478,10 @@ func WithStepKey(stepKey string) RequestOption {
 	return callOption{function: "WithStepKey", name: "stepKey", value: stepKey}
 }
 
+func WithStorage(storage int) RequestOption {
+	return callOption{function: "WithStorage", name: "storage", value: storage}
+}
+
 func WithStyle(style string) RequestOption {
 	return callOption{function: "WithStyle", name: "style", value: style}
 }
@@ -470,6 +498,10 @@ func WithTag(tag string) RequestOption {
 	return callOption{function: "WithTag", name: "tag", value: tag}
 }
 
+func WithTags(tags ...string) RequestOption {
+	return callOption{function: "WithTags", name: "tags", value: tags}
+}
+
 func WithTaskID(taskID string) RequestOption {
 	return callOption{function: "WithTaskID", name: "taskId", value: taskID}
 }
@@ -484,6 +516,10 @@ func WithWaitSeconds(timeout int) RequestOption {
 
 func WithTimezone(timezone string) RequestOption {
 	return callOption{function: "WithTimezone", name: "timezone", value: timezone}
+}
+
+func WithTimeZone(timeZone string) RequestOption {
+	return callOption{function: "WithTimeZone", name: "timeZone", value: timeZone}
 }
 
 func WithTitle(title string) RequestOption {
@@ -518,6 +554,10 @@ func WithWithoutEmail(withoutEmail bool) RequestOption {
 	return callOption{function: "WithWithoutEmail", name: "withoutEmail", value: withoutEmail}
 }
 
+func WithWorkspaceID(workspaceID string) RequestOption {
+	return callOption{function: "WithWorkspaceID", name: "workspaceId", value: workspaceID}
+}
+
 var methodOptions = map[string][]string{
 	"me.get":                                  {"WithAPIKey"},
 	"me.ping":                                 {"WithAPIKey"},
@@ -537,15 +577,15 @@ var methodOptions = map[string][]string{
 	"security.iterateEvents":                  {"WithLimit", "WithCursor", "WithAPIKey"},
 	"security.getPolicy":                      {"WithAPIKey"},
 	"security.updatePolicy":                   {"WithAPIKey"},
-	"keys.list":                               {"WithLimit", "WithCursor", "WithQ", "WithAPIKey"},
-	"keys.listAll":                            {"WithLimit", "WithCursor", "WithQ", "WithAPIKey"},
-	"keys.iterate":                            {"WithLimit", "WithCursor", "WithQ", "WithAPIKey"},
-	"keys.get":                                {"WithAPIKey"},
-	"keys.create":                             {"WithAPIKey"},
-	"keys.update":                             {"WithAPIKey"},
-	"keys.delete":                             {"WithAPIKey"},
-	"keys.rotate":                             {"WithAPIKey"},
-	"keys.revoke":                             {"WithAPIKey"},
+	"keys.list":                               {"WithLimit", "WithCursor", "WithQ", "WithWorkspaceID", "WithAPIKey"},
+	"keys.listAll":                            {"WithLimit", "WithCursor", "WithQ", "WithWorkspaceID", "WithAPIKey"},
+	"keys.iterate":                            {"WithLimit", "WithCursor", "WithQ", "WithWorkspaceID", "WithAPIKey"},
+	"keys.get":                                {"WithWorkspaceID", "WithAPIKey"},
+	"keys.create":                             {"WithIdempotencyKey", "WithAPIKey"},
+	"keys.update":                             {"WithWorkspaceID", "WithAPIKey"},
+	"keys.delete":                             {"WithWorkspaceID", "WithAPIKey"},
+	"keys.rotate":                             {"WithWorkspaceID", "WithAPIKey"},
+	"keys.revoke":                             {"WithWorkspaceID", "WithAPIKey"},
 	"keys.listRequests":                       {"WithFailedOnly", "WithStatusCodes", "WithPath", "WithSince", "WithUntil", "WithLimit", "WithCursor", "WithAPIKey"},
 	"keys.listAllRequests":                    {"WithFailedOnly", "WithStatusCodes", "WithPath", "WithSince", "WithUntil", "WithLimit", "WithCursor", "WithAPIKey"},
 	"keys.iterateRequests":                    {"WithFailedOnly", "WithStatusCodes", "WithPath", "WithSince", "WithUntil", "WithLimit", "WithCursor", "WithAPIKey"},
@@ -569,6 +609,7 @@ var methodOptions = map[string][]string{
 	"emails.sendBatch":                        {"WithIdempotencyKey", "WithAPIKey"},
 	"emails.translate":                        {"WithAPIKey"},
 	"emails.check":                            {"WithAPIKey"},
+	"emails.scan":                             {"WithAPIKey"},
 	"emails.list":                             {"WithStatus", "WithFromAddress", "WithBroadcastID", "WithScheduledFrom", "WithScheduledTo", "WithSince", "WithUntil", "WithRecipient", "WithTag", "WithLimit", "WithCursor", "WithAPIKey"},
 	"emails.listAll":                          {"WithStatus", "WithFromAddress", "WithBroadcastID", "WithScheduledFrom", "WithScheduledTo", "WithSince", "WithUntil", "WithRecipient", "WithTag", "WithLimit", "WithCursor", "WithAPIKey"},
 	"emails.iterate":                          {"WithStatus", "WithFromAddress", "WithBroadcastID", "WithScheduledFrom", "WithScheduledTo", "WithSince", "WithUntil", "WithRecipient", "WithTag", "WithLimit", "WithCursor", "WithAPIKey"},
@@ -607,8 +648,8 @@ var methodOptions = map[string][]string{
 	"templates.listFonts":                     {"WithAPIKey"},
 	"templates.render":                        {"WithAPIKey"},
 	"templates.preview":                       {"WithAPIKey"},
-	"templates.getAnalytics":                  {"WithDays", "WithMinutes", "WithGrain", "WithOffsetMinutes", "WithAPIKey"},
-	"templates.listSends":                     {"WithPage", "WithPageSize", "WithSearch", "WithSource", "WithVersion", "WithOpened", "WithClicked", "WithTracked", "WithDays", "WithMinutes", "WithGrain", "WithOffsetMinutes", "WithAPIKey"},
+	"templates.getAnalytics":                  {"WithDays", "WithMinutes", "WithSince", "WithUntil", "WithGrain", "WithOffsetMinutes", "WithAPIKey"},
+	"templates.listSends":                     {"WithPage", "WithPageSize", "WithSearch", "WithSource", "WithVersion", "WithOpened", "WithClicked", "WithTracked", "WithDays", "WithMinutes", "WithSince", "WithUntil", "WithGrain", "WithOffsetMinutes", "WithAPIKey"},
 	"templates.send":                          {"WithIdempotencyKey", "WithAPIKey"},
 	"templates.listImages":                    {"WithLimit", "WithCursor", "WithAPIKey"},
 	"templates.listAllImages":                 {"WithLimit", "WithCursor", "WithAPIKey"},
@@ -616,10 +657,10 @@ var methodOptions = map[string][]string{
 	"templates.uploadImage":                   {"WithContentType", "WithCrop", "WithAPIKey"},
 	"templates.design":                        {"WithAPIKey"},
 	"templates.redesign":                      {"WithAPIKey"},
-	"tracking.list":                           {"WithOpened", "WithClicked", "WithDays", "WithMinutes", "WithGrain", "WithOffsetMinutes", "WithAddress", "WithLimit", "WithCursor", "WithAPIKey"},
-	"tracking.listAll":                        {"WithOpened", "WithClicked", "WithDays", "WithMinutes", "WithGrain", "WithOffsetMinutes", "WithAddress", "WithLimit", "WithCursor", "WithAPIKey"},
-	"tracking.iterate":                        {"WithOpened", "WithClicked", "WithDays", "WithMinutes", "WithGrain", "WithOffsetMinutes", "WithAddress", "WithLimit", "WithCursor", "WithAPIKey"},
-	"tracking.getStats":                       {"WithDays", "WithMinutes", "WithGrain", "WithOffsetMinutes", "WithAddress", "WithAPIKey"},
+	"tracking.list":                           {"WithOpened", "WithClicked", "WithDays", "WithMinutes", "WithSince", "WithUntil", "WithGrain", "WithOffsetMinutes", "WithAddress", "WithLimit", "WithCursor", "WithAPIKey"},
+	"tracking.listAll":                        {"WithOpened", "WithClicked", "WithDays", "WithMinutes", "WithSince", "WithUntil", "WithGrain", "WithOffsetMinutes", "WithAddress", "WithLimit", "WithCursor", "WithAPIKey"},
+	"tracking.iterate":                        {"WithOpened", "WithClicked", "WithDays", "WithMinutes", "WithSince", "WithUntil", "WithGrain", "WithOffsetMinutes", "WithAddress", "WithLimit", "WithCursor", "WithAPIKey"},
+	"tracking.getStats":                       {"WithDays", "WithMinutes", "WithSince", "WithUntil", "WithGrain", "WithOffsetMinutes", "WithAddress", "WithAPIKey"},
 	"tracking.get":                            {"WithAPIKey"},
 	"tracking.listOpens":                      {"WithIncludeMachine", "WithAddress", "WithLimit", "WithCursor", "WithAPIKey"},
 	"tracking.listAllOpens":                   {"WithIncludeMachine", "WithAddress", "WithLimit", "WithCursor", "WithAPIKey"},
@@ -828,8 +869,8 @@ var methodOptions = map[string][]string{
 	"broadcasts.listAll":                      {"WithAudienceID", "WithLimit", "WithCursor", "WithAPIKey"},
 	"broadcasts.iterate":                      {"WithAudienceID", "WithLimit", "WithCursor", "WithAPIKey"},
 	"broadcasts.get":                          {"WithAPIKey"},
-	"broadcasts.stats":                        {"WithGrain", "WithOffsetMinutes", "WithDays", "WithMinutes", "WithSince", "WithAPIKey"},
-	"broadcasts.analytics":                    {"WithBroadcastIDs", "WithDays", "WithMinutes", "WithSince", "WithGrain", "WithOffsetMinutes", "WithAPIKey"},
+	"broadcasts.stats":                        {"WithGrain", "WithOffsetMinutes", "WithDays", "WithMinutes", "WithSince", "WithUntil", "WithAPIKey"},
+	"broadcasts.analytics":                    {"WithBroadcastIDs", "WithDays", "WithMinutes", "WithSince", "WithUntil", "WithGrain", "WithOffsetMinutes", "WithAPIKey"},
 	"broadcasts.listRecipients":               {"WithFilter", "WithQ", "WithLimit", "WithCursor", "WithAPIKey"},
 	"broadcasts.listAllRecipients":            {"WithFilter", "WithQ", "WithLimit", "WithCursor", "WithAPIKey"},
 	"broadcasts.iterateRecipients":            {"WithFilter", "WithQ", "WithLimit", "WithCursor", "WithAPIKey"},
@@ -848,7 +889,7 @@ var methodOptions = map[string][]string{
 	"domains.create":                          {"WithAPIKey"},
 	"domains.verify":                          {"WithAPIKey"},
 	"domains.update":                          {"WithAPIKey"},
-	"domains.delete":                          {"WithAPIKey"},
+	"domains.delete":                          {"WithConfirm", "WithAPIKey"},
 	"domains.getLogo":                         {"WithAPIKey"},
 	"domains.setLogo":                         {"WithAPIKey"},
 	"domains.removeLogo":                      {"WithAPIKey"},
@@ -1064,6 +1105,13 @@ var methodOptions = map[string][]string{
 	"suppressions.listUnsubscribes":           {"WithQ", "WithSource", "WithLimit", "WithCursor", "WithAPIKey"},
 	"suppressions.addUnsubscribe":             {"WithAPIKey"},
 	"suppressions.removeUnsubscribe":          {"WithAPIKey"},
+	"profiles.list":                           {"WithQ", "WithExternalID", "WithPaused", "WithLimit", "WithCursor", "WithAPIKey"},
+	"profiles.listAll":                        {"WithQ", "WithExternalID", "WithPaused", "WithLimit", "WithCursor", "WithAPIKey"},
+	"profiles.iterate":                        {"WithQ", "WithExternalID", "WithPaused", "WithLimit", "WithCursor", "WithAPIKey"},
+	"profiles.get":                            {"WithAPIKey"},
+	"profiles.create":                         {"WithIdempotencyKey", "WithAPIKey"},
+	"profiles.update":                         {"WithAPIKey"},
+	"profiles.delete":                         {"WithAPIKey"},
 	"traffic.list":                            {"WithDomainID", "WithDirection", "WithOutcomes", "WithAddress", "WithRecipient", "WithSince", "WithUntil", "WithLimit", "WithCursor", "WithAPIKey"},
 	"traffic.listAll":                         {"WithDomainID", "WithDirection", "WithOutcomes", "WithAddress", "WithRecipient", "WithSince", "WithUntil", "WithLimit", "WithCursor", "WithAPIKey"},
 	"traffic.iterate":                         {"WithDomainID", "WithDirection", "WithOutcomes", "WithAddress", "WithRecipient", "WithSince", "WithUntil", "WithLimit", "WithCursor", "WithAPIKey"},
@@ -1134,10 +1182,11 @@ var methodOptions = map[string][]string{
 	"tools.checkDkim":                         {"WithSelector", "WithAPIKey"},
 	"tools.checkMx":                           {"WithAPIKey"},
 	"tools.readVerificationCode":              {"WithAPIKey"},
-	"tools.estimateCost":                      {"WithSends", "WithDomains", "WithPeople", "WithAiActions", "WithInterval", "WithAPIKey"},
+	"tools.estimateCost":                      {"WithSends", "WithReceived", "WithDomains", "WithPeople", "WithAiActions", "WithStorage", "WithAPIRequests", "WithInterval", "WithAPIKey"},
 	"tools.checkAddress":                      {"WithDeep", "WithAPIKey"},
 	"tools.checkAddresses":                    {"WithAPIKey"},
 	"support.send":                            {"WithAPIKey"},
+	"limits.get":                              {"WithAPIKey"},
 	"encryption.listKeys":                     {"WithAPIKey"},
 	"encryption.publishKey":                   {"WithAPIKey"},
 	"encryption.lookupKeys":                   {"WithAPIKey"},
@@ -1158,7 +1207,7 @@ var methodOptions = map[string][]string{
 	"chats.approveToolCall":                   {"WithTimeout", "WithAPIKey"},
 	"chats.denyToolCall":                      {"WithTimeout", "WithAPIKey"},
 	"analytics.mailbox":                       {"WithFrom", "WithTo", "WithOffsetMinutes", "WithGrain", "WithAddress", "WithAPIKey"},
-	"analytics.sending":                       {"WithDays", "WithMinutes", "WithOffsetMinutes", "WithGrain", "WithAddress", "WithSince", "WithUntil", "WithRecipient", "WithTag", "WithAPIKey"},
+	"analytics.sending":                       {"WithDays", "WithMinutes", "WithOffsetMinutes", "WithTimeZone", "WithGrain", "WithAddress", "WithSince", "WithUntil", "WithRecipient", "WithTag", "WithTags", "WithAPIKey"},
 	"subscriptions.list":                      {"WithStatus", "WithQ", "WithSort", "WithSuggested", "WithLimit", "WithOffset", "WithAddress", "WithAPIKey"},
 	"subscriptions.listDomains":               {"WithStatus", "WithQ", "WithSort", "WithSuggested", "WithLimit", "WithOffset", "WithAddress", "WithAPIKey"},
 	"subscriptions.keep":                      {"WithAPIKey"},
@@ -1173,12 +1222,15 @@ var methodOptions = map[string][]string{
 	"exports.start":                           {"WithAPIKey"},
 	"exports.download":                        {"WithAPIKey"},
 	"dnsConnections.list":                     {"WithAPIKey"},
-	"dnsConnections.start":                    {"WithAPIKey"},
+	"dnsConnections.start":                    {"WithReturnURL", "WithAPIKey"},
+	"dnsConnections.claim":                    {"WithAPIKey"},
+	"dnsConnections.getReturnOrigins":         {"WithAPIKey"},
+	"dnsConnections.setReturnOrigins":         {"WithAPIKey"},
 	"dnsConnections.get":                      {"WithAPIKey"},
 	"dnsConnections.delete":                   {"WithAPIKey"},
 	"billing.get":                             {"WithAPIKey"},
 	"billing.listPlans":                       {"WithAPIKey"},
-	"billing.getUsage":                        {"WithDaysWindow", "WithDays", "WithAPIKey"},
+	"billing.getUsage":                        {"WithDaysWindow", "WithDays", "WithSince", "WithUntil", "WithAPIKey"},
 	"billing.listAlerts":                      {"WithAPIKey"},
 	"billing.listCountries":                   {"WithAPIKey"},
 	"billing.getPayAsYouGo":                   {"WithAPIKey"},
@@ -1194,7 +1246,7 @@ var methodOptions = map[string][]string{
 	"billing.startAddOnCheckout":              {"WithAPIKey"},
 	"billing.cancelAddOn":                     {"WithAPIKey"},
 	"workspaces.list":                         {"WithAPIKey"},
-	"workspaces.create":                       {"WithAPIKey"},
+	"workspaces.create":                       {"WithIdempotencyKey", "WithAPIKey"},
 	"workspaces.getActive":                    {"WithAPIKey"},
 	"workspaces.setActive":                    {"WithAPIKey"},
 	"workspaces.delete":                       {"WithAPIKey"},
@@ -1204,10 +1256,6 @@ var methodOptions = map[string][]string{
 	"account.setName":                         {"WithAPIKey"},
 	"account.getNotifications":                {"WithAPIKey"},
 	"account.setEmailNotification":            {"WithAPIKey"},
-	"account.setPushMuted":                    {"WithAPIKey"},
-	"account.listPushDevices":                 {"WithAPIKey"},
-	"account.removePushDevice":                {"WithAPIKey"},
-	"account.sendTestPush":                    {"WithAPIKey"},
 	"account.setPhoto":                        {"WithContentType", "WithCrop", "WithAPIKey"},
 	"account.removePhoto":                     {"WithAPIKey"},
 	"account.getUsername":                     {"WithAPIKey"},
@@ -1228,6 +1276,9 @@ var methodOptions = map[string][]string{
 	"account.listPasskeys":                    {"WithAPIKey"},
 	"account.renamePasskey":                   {"WithAPIKey"},
 	"account.removePasskey":                   {"WithAPIKey"},
+	"account.listSignInMethods":               {"WithAPIKey"},
+	"account.connectSignInMethod":             {"WithAPIKey"},
+	"account.disconnectSignInMethod":          {"WithAPIKey"},
 	"account.listInvitations":                 {"WithAPIKey"},
 	"account.acceptInvitation":                {"WithActivate", "WithAPIKey"},
 	"account.declineInvitation":               {"WithAPIKey"},

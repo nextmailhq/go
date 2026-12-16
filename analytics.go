@@ -12,7 +12,7 @@ func analyticsMailboxQuery(o *callOptions) values {
 }
 
 func analyticsSendingQuery(o *callOptions) values {
-	return values{{query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.OffsetMinutes, o.value("offsetMinutes")}, {query.Grain, o.value("grain")}, {query.Address, o.value("address")}, {query.Since, o.value("since")}, {query.Until, o.value("until")}, {query.Recipient, o.value("recipient")}, {query.Tag, o.value("tag")}}
+	return values{{query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.OffsetMinutes, o.value("offsetMinutes")}, {query.Grain, o.value("grain")}, {query.Address, o.value("address")}, {query.Since, o.value("since")}, {query.Until, o.value("until")}, {query.Recipient, o.value("recipient")}, {query.Tag, o.value("tag")}, {query.Tags, o.value("tags")}, {query.TimeZone, o.value("timeZone")}}
 }
 
 func (s *AnalyticsService) Mailbox(ctx context.Context, opts ...RequestOption) (Object, error) {

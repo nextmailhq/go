@@ -3,12 +3,13 @@
 package constants
 
 const (
-	PlanIDsFree       = "free"
-	PlanIDsStarter    = "starter"
-	PlanIDsBusiness   = "business"
-	PlanIDsEnterprise = "enterprise"
+	PlanIDsFree         = "free"
+	PlanIDsProfessional = "professional"
+	PlanIDsStarter      = "starter"
+	PlanIDsBusiness     = "business"
+	PlanIDsEnterprise   = "enterprise"
 )
 
 func PlanIDsValues() []string {
-	return []string{PlanIDsFree, PlanIDsStarter, PlanIDsBusiness, PlanIDsEnterprise}
+	return []string{PlanIDsFree, PlanIDsProfessional, PlanIDsStarter, PlanIDsBusiness, PlanIDsEnterprise}
 }

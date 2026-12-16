@@ -71,7 +71,7 @@ func main() {
 }
 ```
 
-`nextmail.New()` reads the key from `NEXTMAIL_API_KEY`. Create one in Nextmail under Settings, API keys. It is shown once, and it belongs in an environment variable or your secrets store rather than in code. Pass `nextmail.WithAPIKey` when your configuration lives somewhere else. `New` never fails: a missing or malformed credential is reported by `client.Err()` and by the first call.
+`nextmail.New()` reads the key from `NEXTMAIL_API_KEY`. Create one in the Nextmail console under Developers, API keys. It is shown once, and it belongs in an environment variable or your secrets store rather than in code. Pass `nextmail.WithAPIKey` when your configuration lives somewhere else. `New` never fails: a missing or malformed credential is reported by `client.Err()` and by the first call.
 
 A request body is `nextmail.Body`, a `map[string]any` whose keys keep the API's names, so `replyTo`, `scheduledAt` and `contentType` stay camelCase. Options are functions: `nextmail.WithLimit(25)`, `nextmail.WithCursor(next)`, `nextmail.WithIdempotencyKey(key)`. What comes back is `nextmail.Object`, the decoded JSON with typed readers such as `String`, `Int`, `Bool`, `Time` and `Object`. Every method takes a `context.Context` first, which cancels the call or gives it a deadline.
 
@@ -104,7 +104,7 @@ for thread, err := range client.Threads.Iterate(ctx, nextmail.WithFolder("inbox"
 
 A row of a thread list carries the thread's id, and `Threads.Get` returns the thread with its messages.
 
-Every paginated resource has `List` for one page (`*nextmail.Page` with `Items`, `HasMore` and `NextCursor`), `ListAll` for every page at once as a slice, and `Iterate`, which returns `*nextmail.Iterator` that fetches the next page only when it gets there, so a `break` stops early. Range over `All()`, or call `Next`, `Item` and `Err` in a plain loop. `Addresses.ListAll` is the exception and returns the whole address book.
+Every paginated resource has `List` for one page (`*nextmail.Page` with `Items`, `HasMore` and `NextCursor`), `ListAll` for every page at once as a slice, and `Iterate`, which returns `*nextmail.Iterator` that fetches the next page only when it gets there, so a `break` stops early. Range over `All()`, or call `Next`, `Item` and `Err` in a plain loop. `Addresses` is the exception: `List` returns `*nextmail.AddressBookPage`, with `Addresses` and `Domains` in place of `Items`, and `ListAll` returns the whole address book.
 
 ### Errors
 ```go
@@ -125,7 +125,7 @@ if errors.Is(err, nextmail.ErrValidation) {
 }
 ```
 
-Every failure is `*nextmail.Error`. An API refusal carries `Status`, `Type`, `Code`, `Param`, `DocURL`, `RequestID`, `RetryAfter`, `Fields` and `Body`, and matches a sentinel for its kind with `errors.Is`: `ErrAuthentication`, `ErrPermission`, `ErrScopeMissing`, `ErrStepUpRequired`, `ErrNotFound`, `ErrConflict`, `ErrValidation`, `ErrRateLimited`, `ErrInvalidRequest`, `ErrServer` and `ErrRetryable`. No response at all matches `ErrNetwork`, and `ErrTimeout` when the deadline passed. A mistake in the call itself, such as a malformed key or an empty id, matches `ErrInvalidArgument` and is returned before anything is sent. A cancelled context still matches `context.Canceled`.
+Every failure is `*nextmail.Error`. An API refusal carries `Status`, `Type`, `Code`, `Param`, `DocURL`, `RequestID`, `RetryAfter`, `Fields` and `Body`, and matches a sentinel for its kind with `errors.Is`: `ErrAuthentication`, `ErrPermission`, `ErrScopeMissing`, `ErrStepUpRequired`, `ErrNotFound`, `ErrConflict`, `ErrValidation`, `ErrRateLimited`, `ErrInvalidRequest`, `ErrServer` and `ErrRetryable`. No response at all matches `ErrNetwork`, and `ErrTimeout` when an attempt ran past its timeout. A context whose own deadline passed matches `context.DeadlineExceeded`, not `ErrTimeout`. A mistake in the call itself, such as a malformed key or an empty id, matches `ErrInvalidArgument` and is returned before anything is sent. A cancelled context still matches `context.Canceled`.
 
 ### Webhooks
 ```go
@@ -149,7 +149,7 @@ http.HandleFunc("/webhooks/nextmail", func(writer http.ResponseWriter, request *
 })
 ```
 
-It checks the HMAC in constant time and rejects a delivery more than five minutes old, then returns the decoded event. Pass the raw body: a parsed or re-encoded body no longer matches its signature. `nextmail.WithTolerance` changes the five minutes.
+It checks the HMAC in constant time and rejects a delivery more than five minutes old, then returns the decoded event. Pass the raw body: a parsed or re-encoded body no longer matches its signature. `nextmail.WithTolerance` changes the five minutes. A refused delivery matches `nextmail.ErrWebhookSignature`, and an empty secret or a negative tolerance matches `nextmail.ErrInvalidArgument`.
 
 ### Disposable inboxes
 ```go
@@ -168,7 +168,7 @@ if err != nil {
 fmt.Println(len(messages.Items), messages.ExpiresAt)
 ```
 
-`Create` needs no credential and is the only call that returns the inbox token, so keep it.
+`Create` needs no credential and returns the inbox token, so keep it. `Extend` returns a new token that carries the later expiry, so keep that one in its place.
 
 ### Signing a person up
 ```go

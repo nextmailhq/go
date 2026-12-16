@@ -8,8 +8,12 @@ import (
 	"nextmail.sh/internal/query"
 )
 
+func keysScopeQuery(o *callOptions) values {
+	return values{{query.WorkspaceID, o.value("workspaceId")}}
+}
+
 func keysListQuery(o *callOptions) values {
-	return values{{query.Q, o.value("q")}}
+	return values{{query.Q, o.value("q")}}.merge(keysScopeQuery(o))
 }
 
 func keysWindowQuery(o *callOptions) values {
@@ -49,16 +53,19 @@ func (s *KeysService) Iterate(ctx context.Context, opts ...RequestOption) *Itera
 func (s *KeysService) Get(ctx context.Context, id string, opts ...RequestOption) (Object, error) {
 	o := newCallOptions("keys.get", opts)
 
-	return s.t.object(ctx, o, call{path: paths.Key, params: []any{"id", id}})
+	return s.t.object(ctx, o, call{path: paths.Key, params: []any{"id", id}, query: keysScopeQuery(o)})
 }
 
 func (s *KeysService) Create(ctx context.Context, body Body, opts ...RequestOption) (Object, error) {
 	o := newCallOptions("keys.create", opts)
+	keyed := o.has(optionIdempotencyKey)
 
 	return s.t.object(ctx, o, call{
-		path:   paths.Keys,
-		method: http.MethodPost,
-		body:   bodyOf(body),
+		path:       paths.Keys,
+		method:     http.MethodPost,
+		body:       bodyOf(body),
+		idempotent: keyed,
+		repeatable: keyed,
 	})
 }
 
@@ -69,6 +76,7 @@ func (s *KeysService) Update(ctx context.Context, id string, patch Body, opts ..
 		path:       paths.Key,
 		params:     []any{"id", id},
 		method:     http.MethodPatch,
+		query:      keysScopeQuery(o),
 		body:       bodyOf(patch),
 		repeatable: true,
 	})
@@ -81,6 +89,7 @@ func (s *KeysService) Delete(ctx context.Context, id string, opts ...RequestOpti
 		path:   paths.Key,
 		params: []any{"id", id},
 		method: http.MethodDelete,
+		query:  keysScopeQuery(o),
 	})
 }
 
@@ -91,6 +100,7 @@ func (s *KeysService) Rotate(ctx context.Context, id string, opts ...RequestOpti
 		path:   paths.KeyRotate,
 		params: []any{"id", id},
 		method: http.MethodPost,
+		query:  keysScopeQuery(o),
 	})
 }
 
@@ -101,6 +111,7 @@ func (s *KeysService) Revoke(ctx context.Context, id string, body Body, opts ...
 		path:       paths.KeyRevoke,
 		params:     []any{"id", id},
 		method:     http.MethodPost,
+		query:      keysScopeQuery(o),
 		body:       bodyOf(body),
 		repeatable: true,
 	})

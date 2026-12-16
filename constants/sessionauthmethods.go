@@ -9,8 +9,10 @@ const (
 	SessionAuthMethodsPasskey    = "passkey"
 	SessionAuthMethodsEmailLink  = "email-link"
 	SessionAuthMethodsHandoff    = "handoff"
+	SessionAuthMethodsSocial     = "social"
+	SessionAuthMethodsSupport    = "support"
 )
 
 func SessionAuthMethodsValues() []string {
-	return []string{SessionAuthMethodsPassword, SessionAuthMethodsTotp, SessionAuthMethodsBackupCode, SessionAuthMethodsPasskey, SessionAuthMethodsEmailLink, SessionAuthMethodsHandoff}
+	return []string{SessionAuthMethodsPassword, SessionAuthMethodsTotp, SessionAuthMethodsBackupCode, SessionAuthMethodsPasskey, SessionAuthMethodsEmailLink, SessionAuthMethodsHandoff, SessionAuthMethodsSocial, SessionAuthMethodsSupport}
 }

@@ -14,7 +14,7 @@ func templatesListQuery(o *callOptions) values {
 }
 
 func templatesWindowQuery(o *callOptions) values {
-	return values{{query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.Grain, o.value("grain")}, {query.OffsetMinutes, o.value("offsetMinutes")}}
+	return values{{query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.Since, o.value("since")}, {query.Until, o.value("until")}, {query.Grain, o.value("grain")}, {query.OffsetMinutes, o.value("offsetMinutes")}}
 }
 
 func (s *TemplatesService) List(ctx context.Context, opts ...RequestOption) (*Page, error) {
@@ -292,6 +292,7 @@ func (s *TemplatesService) Design(ctx context.Context, body Body, opts ...Reques
 		path:   paths.TemplatesDesign,
 		method: http.MethodPost,
 		body:   bodyOf(body),
+		turn:   true,
 	})
 }
 
@@ -303,5 +304,6 @@ func (s *TemplatesService) Redesign(ctx context.Context, idOrSlug string, body B
 		params: []any{"id", idOrSlug},
 		method: http.MethodPost,
 		body:   bodyOf(body),
+		turn:   true,
 	})
 }

@@ -108,6 +108,16 @@ func (s *EmailsService) Check(ctx context.Context, body Body, opts ...RequestOpt
 	})
 }
 
+func (s *EmailsService) Scan(ctx context.Context, body Body, opts ...RequestOption) (Object, error) {
+	o := newCallOptions("emails.scan", opts)
+
+	return s.t.object(ctx, o, call{
+		path:   paths.EmailsScan,
+		method: http.MethodPost,
+		body:   bodyOf(body),
+	})
+}
+
 func (s *EmailsService) List(ctx context.Context, opts ...RequestOption) (*Page, error) {
 	o := newCallOptions("emails.list", opts)
 

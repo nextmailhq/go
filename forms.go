@@ -51,6 +51,7 @@ func (s *FormsService) Design(ctx context.Context, body Body, opts ...RequestOpt
 		path:   paths.FormsDesign,
 		method: http.MethodPost,
 		body:   bodyOf(body),
+		turn:   true,
 	})
 }
 
@@ -62,6 +63,7 @@ func (s *FormsService) Redesign(ctx context.Context, id string, body Body, opts 
 		params: []any{"id", id},
 		method: http.MethodPost,
 		body:   bodyOf(body),
+		turn:   true,
 	})
 }
 

@@ -23,7 +23,7 @@ func (s *BillingService) ListPlans(ctx context.Context, opts ...RequestOption) (
 func (s *BillingService) GetUsage(ctx context.Context, opts ...RequestOption) (Object, error) {
 	o := newCallOptions("billing.getUsage", opts)
 
-	return s.t.object(ctx, o, call{path: paths.BillingUsage, query: values{{query.Days, o.value("days")}}})
+	return s.t.object(ctx, o, call{path: paths.BillingUsage, query: values{{query.Days, o.value("days")}, {query.Since, o.value("since")}, {query.Until, o.value("until")}}})
 }
 
 func (s *BillingService) ListAlerts(ctx context.Context, opts ...RequestOption) (Object, error) {

@@ -4,10 +4,9 @@ package constants
 
 const (
 	SessionDeviceKindsBrowser = "browser"
-	SessionDeviceKindsApp     = "app"
 	SessionDeviceKindsUnknown = "unknown"
 )
 
 func SessionDeviceKindsValues() []string {
-	return []string{SessionDeviceKindsBrowser, SessionDeviceKindsApp, SessionDeviceKindsUnknown}
+	return []string{SessionDeviceKindsBrowser, SessionDeviceKindsUnknown}
 }

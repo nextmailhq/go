@@ -3,11 +3,13 @@
 package constants
 
 const (
-	PlanBlockersDomains = "domains"
-	PlanBlockersPeople  = "people"
-	PlanBlockersSends   = "sends"
+	PlanBlockersDomains  = "domains"
+	PlanBlockersPeople   = "people"
+	PlanBlockersSends    = "sends"
+	PlanBlockersStorage  = "storage"
+	PlanBlockersReceived = "received"
 )
 
 func PlanBlockersValues() []string {
-	return []string{PlanBlockersDomains, PlanBlockersPeople, PlanBlockersSends}
+	return []string{PlanBlockersDomains, PlanBlockersPeople, PlanBlockersSends, PlanBlockersStorage, PlanBlockersReceived}
 }

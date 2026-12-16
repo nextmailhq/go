@@ -121,7 +121,7 @@ func (s *ThreadsService) GetMessage(ctx context.Context, id string, messageID st
 func (s *ThreadsService) GetRawMessage(ctx context.Context, id string, messageID string, opts ...RequestOption) ([]byte, error) {
 	o := newCallOptions("threads.getRawMessage", opts)
 
-	return s.t.bytes(ctx, o, call{path: paths.ThreadMessageRaw, params: []any{"id", id, "messageId", messageID}})
+	return s.t.bytes(ctx, o, call{path: paths.ThreadMessageRaw, params: []any{"id", id, "messageId", messageID}, upload: true})
 }
 
 func (s *ThreadsService) ListAttachments(ctx context.Context, id string, messageID string, opts ...RequestOption) ([]Object, error) {

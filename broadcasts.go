@@ -17,7 +17,7 @@ func broadcastsRecipientQuery(o *callOptions) values {
 }
 
 func broadcastsAnalyticsQuery(o *callOptions) values {
-	return values{{query.BroadcastIDs, o.value("broadcastIds")}, {query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.Grain, o.value("grain")}, {query.OffsetMinutes, o.value("offsetMinutes")}, {query.Since, o.value("since")}}
+	return values{{query.BroadcastIDs, o.value("broadcastIds")}, {query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.Grain, o.value("grain")}, {query.OffsetMinutes, o.value("offsetMinutes")}, {query.Since, o.value("since")}, {query.Until, o.value("until")}}
 }
 
 func (s *BroadcastsService) Preview(ctx context.Context, body Body, opts ...RequestOption) (Object, error) {
@@ -73,7 +73,7 @@ func (s *BroadcastsService) Stats(ctx context.Context, id string, opts ...Reques
 	return s.t.object(ctx, o, call{
 		path:   paths.BroadcastStats,
 		params: []any{"id", id},
-		query:  values{{query.Grain, o.value("grain")}, {query.OffsetMinutes, o.value("offsetMinutes")}, {query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.Since, o.value("since")}},
+		query:  values{{query.Grain, o.value("grain")}, {query.OffsetMinutes, o.value("offsetMinutes")}, {query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.Since, o.value("since")}, {query.Until, o.value("until")}},
 	})
 }
 

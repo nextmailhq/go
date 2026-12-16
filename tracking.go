@@ -12,7 +12,7 @@ func trackingHitQuery(o *callOptions) values {
 }
 
 func trackingListQuery(o *callOptions) values {
-	return values{{query.Opened, o.value("opened")}, {query.Clicked, o.value("clicked")}, {query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.Grain, o.value("grain")}, {query.OffsetMinutes, o.value("offsetMinutes")}, {query.Address, o.value("address")}}
+	return values{{query.Opened, o.value("opened")}, {query.Clicked, o.value("clicked")}, {query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.Since, o.value("since")}, {query.Until, o.value("until")}, {query.Grain, o.value("grain")}, {query.OffsetMinutes, o.value("offsetMinutes")}, {query.Address, o.value("address")}}
 }
 
 func (s *TrackingService) List(ctx context.Context, opts ...RequestOption) (*Page, error) {
@@ -38,7 +38,7 @@ func (s *TrackingService) GetStats(ctx context.Context, opts ...RequestOption) (
 
 	return s.t.object(ctx, o, call{
 		path:  paths.TrackingStats,
-		query: values{{query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.Grain, o.value("grain")}, {query.OffsetMinutes, o.value("offsetMinutes")}, {query.Address, o.value("address")}},
+		query: values{{query.Days, o.value("days")}, {query.Minutes, o.value("minutes")}, {query.Since, o.value("since")}, {query.Until, o.value("until")}, {query.Grain, o.value("grain")}, {query.OffsetMinutes, o.value("offsetMinutes")}, {query.Address, o.value("address")}},
 	})
 }
 

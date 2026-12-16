@@ -46,7 +46,7 @@ func (s *FilesService) Stats(ctx context.Context, opts ...RequestOption) (Object
 func (s *FilesService) Download(ctx context.Context, id string, opts ...RequestOption) ([]byte, error) {
 	o := newCallOptions("files.download", opts)
 
-	return s.t.bytes(ctx, o, call{path: paths.FileContent, params: []any{"id", id}})
+	return s.t.bytes(ctx, o, call{path: paths.FileContent, params: []any{"id", id}, upload: true})
 }
 
 func (s *FilesService) ListLinks(ctx context.Context, id string, opts ...RequestOption) (*Page, error) {

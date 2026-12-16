@@ -77,6 +77,7 @@ func (s *DomainsService) Delete(ctx context.Context, id string, opts ...RequestO
 		path:   paths.Domain,
 		params: []any{"id", id},
 		method: http.MethodDelete,
+		query:  values{{query.Confirm, o.value("confirm")}},
 	})
 }
 

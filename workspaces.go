@@ -16,11 +16,14 @@ func (s *WorkspacesService) List(ctx context.Context, opts ...RequestOption) (Ob
 
 func (s *WorkspacesService) Create(ctx context.Context, body Body, opts ...RequestOption) (Object, error) {
 	o := newCallOptions("workspaces.create", opts)
+	keyed := o.has(optionIdempotencyKey)
 
 	return s.t.object(ctx, o, call{
-		path:   paths.Workspaces,
-		method: http.MethodPost,
-		body:   bodyOf(body),
+		path:       paths.Workspaces,
+		method:     http.MethodPost,
+		body:       bodyOf(body),
+		idempotent: keyed,
+		repeatable: keyed,
 	})
 }
 

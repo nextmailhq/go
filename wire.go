@@ -28,13 +28,14 @@ const (
 	fieldFilename        = "filename"
 	fieldContent         = "content"
 	fieldContentType     = "contentType"
+	fieldContentID       = "contentId"
 	fieldRaw             = "raw"
 	replacementCharacter = "\uFFFD"
 )
 
 var (
 	recipientFields      = []string{"to", "cc", "bcc"}
-	linkAttachmentFields = []string{fieldFilename, fieldContentType}
+	linkAttachmentFields = []string{fieldFilename, fieldContentType, fieldContentID}
 )
 
 var (
@@ -424,7 +425,7 @@ func attachmentToWire(value any) (Body, error) {
 	}
 
 	if fileID, stored := attachment[fieldFileID]; stored {
-		return Body{fieldFileID: fileID}, nil
+		return withContentID(Body{fieldFileID: fileID}, attachment), nil
 	}
 
 	if link, linked := attachment[fieldURL]; linked {
@@ -451,7 +452,15 @@ func attachmentToWire(value any) (Body, error) {
 		wire[fieldContentType] = contentType
 	}
 
-	return wire, nil
+	return withContentID(wire, attachment), nil
+}
+
+func withContentID(wire Body, attachment Body) Body {
+	if contentID, named := attachment[fieldContentID]; named && contentID != nil {
+		wire[fieldContentID] = contentID
+	}
+
+	return wire
 }
 
 func attachmentContent(value any) (string, error) {

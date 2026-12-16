@@ -64,6 +64,7 @@ func (s *ImportsService) UploadChunk(ctx context.Context, id string, file int, c
 		raw:        data,
 		sendsRaw:   true,
 		repeatable: true,
+		upload:     true,
 	})
 }
 

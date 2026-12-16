@@ -406,6 +406,7 @@ func (s *ContactsService) ImportVcf(ctx context.Context, data io.Reader, opts ..
 		raw:         data,
 		sendsRaw:    true,
 		contentType: protocol.ContentTypesVcard,
+		upload:      true,
 	})
 }
 

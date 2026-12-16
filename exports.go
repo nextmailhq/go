@@ -38,5 +38,5 @@ func (s *ExportsService) Start(ctx context.Context, opts ...RequestOption) (Obje
 func (s *ExportsService) Download(ctx context.Context, id string, opts ...RequestOption) ([]byte, error) {
 	o := newCallOptions("exports.download", opts)
 
-	return s.t.bytes(ctx, o, call{path: paths.MailboxExportContent, params: []any{"id", id}})
+	return s.t.bytes(ctx, o, call{path: paths.MailboxExportContent, params: []any{"id", id}, upload: true})
 }

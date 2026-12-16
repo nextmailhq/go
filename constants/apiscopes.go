@@ -48,6 +48,8 @@ const (
 	APIScopesConnectorsRead   = "connectors:read"
 	APIScopesConnectorsUse    = "connectors:use"
 	APIScopesConnectorsWrite  = "connectors:write"
+	APIScopesProfilesRead     = "profiles:read"
+	APIScopesProfilesWrite    = "profiles:write"
 	APIScopesBillingRead      = "billing:read"
 	APIScopesBillingWrite     = "billing:write"
 	APIScopesAccountRead      = "account:read"
@@ -55,5 +57,5 @@ const (
 )
 
 func APIScopesValues() []string {
-	return []string{APIScopesEmailsSend, APIScopesEmailsRead, APIScopesDraftsRead, APIScopesDraftsWrite, APIScopesThreadsRead, APIScopesThreadsWrite, APIScopesFilesRead, APIScopesFilesWrite, APIScopesLabelsRead, APIScopesLabelsWrite, APIScopesContactsRead, APIScopesContactsWrite, APIScopesAudiencesRead, APIScopesAudiencesWrite, APIScopesCalendarRead, APIScopesCalendarWrite, APIScopesTemplatesRead, APIScopesTemplatesWrite, APIScopesDomainsRead, APIScopesDomainsWrite, APIScopesWebhooksRead, APIScopesWebhooksWrite, APIScopesRulesRead, APIScopesRulesWrite, APIScopesConnectionsRead, APIScopesMembersRead, APIScopesMembersWrite, APIScopesRolesRead, APIScopesRolesWrite, APIScopesSettingsRead, APIScopesSettingsWrite, APIScopesKeysWrite, APIScopesKeysRead, APIScopesKeysManage, APIScopesFormsRead, APIScopesFormsWrite, APIScopesKnowledgeRead, APIScopesKnowledgeWrite, APIScopesAutomationsRead, APIScopesAutomationsWrite, APIScopesTasksRead, APIScopesTasksWrite, APIScopesConnectorsRead, APIScopesConnectorsUse, APIScopesConnectorsWrite, APIScopesBillingRead, APIScopesBillingWrite, APIScopesAccountRead, APIScopesAccountWrite}
+	return []string{APIScopesEmailsSend, APIScopesEmailsRead, APIScopesDraftsRead, APIScopesDraftsWrite, APIScopesThreadsRead, APIScopesThreadsWrite, APIScopesFilesRead, APIScopesFilesWrite, APIScopesLabelsRead, APIScopesLabelsWrite, APIScopesContactsRead, APIScopesContactsWrite, APIScopesAudiencesRead, APIScopesAudiencesWrite, APIScopesCalendarRead, APIScopesCalendarWrite, APIScopesTemplatesRead, APIScopesTemplatesWrite, APIScopesDomainsRead, APIScopesDomainsWrite, APIScopesWebhooksRead, APIScopesWebhooksWrite, APIScopesRulesRead, APIScopesRulesWrite, APIScopesConnectionsRead, APIScopesMembersRead, APIScopesMembersWrite, APIScopesRolesRead, APIScopesRolesWrite, APIScopesSettingsRead, APIScopesSettingsWrite, APIScopesKeysWrite, APIScopesKeysRead, APIScopesKeysManage, APIScopesFormsRead, APIScopesFormsWrite, APIScopesKnowledgeRead, APIScopesKnowledgeWrite, APIScopesAutomationsRead, APIScopesAutomationsWrite, APIScopesTasksRead, APIScopesTasksWrite, APIScopesConnectorsRead, APIScopesConnectorsUse, APIScopesConnectorsWrite, APIScopesProfilesRead, APIScopesProfilesWrite, APIScopesBillingRead, APIScopesBillingWrite, APIScopesAccountRead, APIScopesAccountWrite}
 }

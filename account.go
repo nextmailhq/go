@@ -38,44 +38,6 @@ func (s *AccountService) SetEmailNotification(ctx context.Context, category stri
 	})
 }
 
-func (s *AccountService) SetPushMuted(ctx context.Context, workspaceID string, body Body, opts ...RequestOption) (Object, error) {
-	o := newCallOptions("account.setPushMuted", opts)
-
-	return s.t.object(ctx, o, call{
-		path:       paths.AccountNotificationPush,
-		params:     []any{"workspaceId", workspaceID},
-		method:     http.MethodPut,
-		body:       pick(body, "muted"),
-		repeatable: true,
-	})
-}
-
-func (s *AccountService) ListPushDevices(ctx context.Context, opts ...RequestOption) ([]Object, error) {
-	o := newCallOptions("account.listPushDevices", opts)
-
-	return s.t.objects(ctx, o, call{path: paths.AccountPushDevices})
-}
-
-func (s *AccountService) RemovePushDevice(ctx context.Context, deviceID string, opts ...RequestOption) (Object, error) {
-	o := newCallOptions("account.removePushDevice", opts)
-
-	return s.t.object(ctx, o, call{
-		path:   paths.AccountPushDevice,
-		params: []any{"deviceId", deviceID},
-		method: http.MethodDelete,
-	})
-}
-
-func (s *AccountService) SendTestPush(ctx context.Context, body Body, opts ...RequestOption) (Object, error) {
-	o := newCallOptions("account.sendTestPush", opts)
-
-	return s.t.object(ctx, o, call{
-		path:   paths.AccountPushDevicesTest,
-		method: http.MethodPost,
-		body:   bodyOf(body),
-	})
-}
-
 func (s *AccountService) SetPhoto(ctx context.Context, data io.Reader, opts ...RequestOption) (Object, error) {
 	o := newCallOptions("account.setPhoto", opts)
 
@@ -248,6 +210,32 @@ func (s *AccountService) RemovePasskey(ctx context.Context, passkeyID string, op
 	return s.t.object(ctx, o, call{
 		path:   paths.AccountPasskey,
 		params: []any{"passkeyId", passkeyID},
+		method: http.MethodDelete,
+	})
+}
+
+func (s *AccountService) ListSignInMethods(ctx context.Context, opts ...RequestOption) (Object, error) {
+	o := newCallOptions("account.listSignInMethods", opts)
+
+	return s.t.object(ctx, o, call{path: paths.AccountSignInMethods})
+}
+
+func (s *AccountService) ConnectSignInMethod(ctx context.Context, provider string, opts ...RequestOption) (Object, error) {
+	o := newCallOptions("account.connectSignInMethod", opts)
+
+	return s.t.object(ctx, o, call{
+		path:   paths.AccountSignInMethodConnect,
+		params: []any{"provider", provider},
+		method: http.MethodPost,
+	})
+}
+
+func (s *AccountService) DisconnectSignInMethod(ctx context.Context, provider string, opts ...RequestOption) (Object, error) {
+	o := newCallOptions("account.disconnectSignInMethod", opts)
+
+	return s.t.object(ctx, o, call{
+		path:   paths.AccountSignInMethod,
+		params: []any{"provider", provider},
 		method: http.MethodDelete,
 	})
 }
